@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header id="greeting-panel" role="banner">
+    <span id="clock"></span>
+    <span id="date"></span>
+    <h1 id="greeting"></h1>
+    <div class="name-edit">
+      <label for="name-input">Your name</label>
+      <input
+        type="text"
+        id="name-input"
+        name="name-input"
+        maxlength="50"
+        autocomplete="off"
+        placeholder="Enter your name"
+        aria-describedby="name-error"
+      >
+      <span id="name-error" role="alert"></span>
+    </div>
+  </header>
+
+  <main>
+    <section id="focus-timer" aria-labelledby="timer-heading">
+      <h2 id="timer-heading">Focus Timer</h2>
+      <div id="timer-display">25:00</div>
+      <div class="timer-controls">
+        <button id="btn-start" aria-label="Start timer">Start</button>
+        <button id="btn-stop" aria-label="Stop timer" disabled>Stop</button>
+        <button id="btn-reset" aria-label="Reset timer">Reset</button>
+      </div>
+    </section>
+
+    <div class="dashboard-grid">
+      <section id="task-list" aria-labelledby="tasks-heading">
+        <h2 id="tasks-heading">Tasks</h2>
+
+        <div class="sort-controls">
+          <label for="sort-order">Sort by</label>
+          <select id="sort-order" name="sort-order" aria-label="Sort tasks">
+            <option value="default">Default</option>
+            <option value="alphabetical">Alphabetical</option>
+            <option value="completed-last">Completed Last</option>
+          </select>
+        </div>
+
+        <form id="add-task-form" novalidate>
+          <label for="add-task-input">New task</label>
+          <input
+            type="text"
+            id="add-task-input"
+            name="task-title"
+            maxlength="200"
+            autocomplete="off"
+            placeholder="Add a new task…"
+            aria-describedby="task-error"
+          >
+          <span id="task-error" class="error-msg" role="alert"></span>
+          <button type="submit" aria-label="Add task">Add</button>
+        </form>
+
+        <ul id="task-items" aria-label="Task list" aria-live="polite"></ul>
+      </section>
+
+      <section id="quick-links" aria-labelledby="links-heading">
+        <h2 id="links-heading">Quick Links</h2>
+
+        <form id="add-link-form" novalidate>
+          <div class="form-field">
+            <label for="link-label-input">Label</label>
+            <input
+              type="text"
+              id="link-label-input"
+              name="link-label"
+              maxlength="100"
+              autocomplete="off"
+              placeholder="Link label"
+              aria-describedby="link-label-error"
+            >
+            <span id="link-label-error" class="error-msg" role="alert"></span>
+          </div>
+          <div class="form-field">
+            <label for="link-url-input">URL</label>
+            <input
+              type="url"
+              id="link-url-input"
+              name="link-url"
+              maxlength="2048"
+              autocomplete="off"
+              placeholder="https://example.com"
+              aria-describedby="link-url-error"
+            >
+            <span id="link-url-error" class="error-msg" role="alert"></span>
+          </div>
+          <button type="submit" aria-label="Add link">Add Link</button>
+        </form>
+
+        <span id="links-limit-msg" class="error-msg" hidden aria-live="polite">
+          Maximum of 50 links reached. Delete a link to add more.
+        </span>
+
+        <div id="links-grid" aria-label="Saved links"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer role="contentinfo">
+    <button id="theme-toggle" aria-label="Switch to dark theme">☀️</button>
+  </footer>
+
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <div id="loading-indicator" aria-hidden="true" hidden>Loading…</div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
